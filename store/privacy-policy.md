@@ -20,6 +20,7 @@ Page content leaves the browser only if you press **Copy all** and then paste th
 
 ## What EditUI does not do
 
+- It does not make network requests. It works offline.
 - It does not sell or share data.
 - It does not run remote code.
 - It does not read a page until you turn Edit Mode on. The content script is present so the shortcut and toolbar button can start a review, and it stays inactive until then.

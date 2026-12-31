@@ -2,13 +2,7 @@
 
 ![EditUI demo: click a live element, leave a note, and collect the edits](docs/editui-demo.gif)
 
-[![Add to Chrome](https://img.shields.io/badge/Add%20to%20Chrome-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white)](https://chromewebstore.google.com/detail/editui/kolehloegjbpkeehflbdkjkdmljobfak)
-
 [Add EditUI to Chrome](https://chromewebstore.google.com/detail/editui/kolehloegjbpkeehflbdkjkdmljobfak)
-
---
-
-[![Mozilla Add-on Version](https://img.shields.io/amo/v/editui)](https://addons.mozilla.org/en-US/firefox/addon/editui/)
 
 [Add EditUI to Firefox](https://addons.mozilla.org/en-US/firefox/addon/editui/)
 
@@ -39,7 +33,7 @@ Enter always copies the open note. To collect it in the batch instead, click **A
 
 ## Privacy
 
-The extension is local-first. Notes stay in `chrome.storage.local` until you copy a prompt and paste it yourself. The content script is on every page so the toolbar button can start a review, and it does not read the page until Edit Mode is on. The extension has no account and no backend. Details are in [`store/privacy-policy.md`](store/privacy-policy.md).
+The extension is local-first. Notes stay in `chrome.storage.local` until you copy a prompt and paste it yourself. The content script is on every page so the toolbar button can start a review, and it does not read the page until Edit Mode is on. The extension has no account, no backend, and no analytics, and it makes no network requests, so it works offline. Details are in [`store/privacy-policy.md`](store/privacy-policy.md).
 
 ## Build the extension
 
@@ -79,28 +73,6 @@ pnpm zip:firefox # Write the Firefox package under output/
 ```
 
 The ZIP is an unsigned build artifact, not a permanently installable release. See [CONTRIBUTING.md](CONTRIBUTING.md) for the manual Firefox test checklist.
-
-## Publish
-
-On `main`, run **Actions → Publish stores**. Only the `junetic` GitHub account can run it. `none` publishes the `package.json` version. `patch`, `minor`, or `major` tags the next version, publishes that version to the Chrome Web Store and Firefox Add-ons, and opens a pull request with the version bump. Merge that pull request so `main` matches the stores. Direct pushes to `main` are blocked.
-
-Add these secrets to the `publish` environment under **Settings → Environments → publish**. The environment only allows `main`. Delete the same names from repository secrets after copying them, so another branch cannot read them:
-
-- `CHROME_CLIENT_ID`
-- `CHROME_CLIENT_SECRET`
-- `CHROME_REFRESH_TOKEN`
-- `CHROME_PUBLISHER_ID`
-- `AMO_JWT_ISSUER`
-- `AMO_JWT_SECRET`
-
-## Marketing site
-
-```bash
-pnpm dev:web
-pnpm build:web
-```
-
-The site runs at <http://localhost:3333>. Optional public settings are in [`.env.example`](.env.example).
 
 ## License
 

@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-# Usage: verify.sh [extension|web]
 set -uo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/../../.."
 
@@ -34,29 +33,17 @@ e2e() {
   return "$status"
 }
 
-case ${1:-extension} in
-  extension)
-    check typecheck pnpm typecheck & types=$!
-    check unit pnpm test & unit=$!
-    wait "$types" || failed=1
-    wait "$unit" || failed=1
-    check build-firefox pnpm build:firefox || failed=1
-    # E2E loads the Chrome build, so never run it against a stale one.
-    if check build-chrome pnpm build; then
-      e2e || failed=1
-    else
-      echo "SKIP  e2e (Chrome build failed)"
-      failed=1
-    fi
-    ;;
-  web)
-    check typecheck-web pnpm typecheck:web || failed=1
-    check build-web pnpm build:web || failed=1
-    ;;
-  *)
-    echo "Usage: verify.sh [extension|web]" >&2
-    exit 2
-    ;;
-esac
+check typecheck pnpm typecheck & types=$!
+check unit pnpm test & unit=$!
+wait "$types" || failed=1
+wait "$unit" || failed=1
+check build-firefox pnpm build:firefox || failed=1
+# E2E loads the Chrome build, so never run it against a stale one.
+if check build-chrome pnpm build; then
+  e2e || failed=1
+else
+  echo "SKIP  e2e (Chrome build failed)"
+  failed=1
+fi
 
 exit "$failed"

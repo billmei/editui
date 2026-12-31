@@ -1,6 +1,6 @@
 # Chrome Web Store listing
 
-The **Publish stores** action on `main` packs `output/editui-<version>-chrome.zip` and `output/editui-<version>-firefox.zip` from the `package.json` version and submits both. Host `store/privacy-policy.md` at a public URL and paste that URL into the privacy-policy field. Store credentials stay in GitHub Actions secrets, listed in the README.
+Run `pnpm zip` and `pnpm zip:firefox`, then upload the packages from `output/` in each store’s dashboard. Host `store/privacy-policy.md` at a public URL and paste that URL into the privacy-policy field.
 
 ## Dashboard fields
 

@@ -1,6 +1,6 @@
 ---
 name: verify
-description: Verify a code change in this repo before calling it done. Use after any coding work (feature, bug fix, refactor, dependency or config change) in the extension or the marketing site, and before committing, pushing, or reporting that something works.
+description: Verify a code change in this repo before calling it done. Use after any coding work (feature, bug fix, refactor, dependency or config change), and before committing, pushing, or reporting that something works.
 ---
 
 # Verify
@@ -12,11 +12,10 @@ Do not report a change as working until these steps are done. If one cannot run,
 From the repo root:
 
 ```bash
-bash .claude/skills/verify/verify.sh        # extension: typecheck, unit tests, both builds, e2e
-bash .claude/skills/verify/verify.sh web    # marketing site: typecheck and build
+bash .claude/skills/verify/verify.sh    # typecheck, unit tests, both builds, e2e
 ```
 
-Run the one that covers the files you changed, or both. Run `pnpm install` first if `node_modules` is missing. Docs-only changes need neither. On failure the script prints the end of the failing log and exits non-zero.
+Run `pnpm install` first if `node_modules` is missing. Docs-only changes do not need it. On failure the script prints the end of the failing log and exits non-zero.
 
 ## 2. Prove the behavior
 

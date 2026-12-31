@@ -27,10 +27,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:e2e": "pnpm build && playwright test",
-    "postinstall": "wxt prepare",
-    "dev:web": "pnpm --filter web dev",
-    "build:web": "pnpm --filter web build",
-    "typecheck:web": "pnpm --filter web typecheck"
+    "postinstall": "wxt prepare"
   },
   "dependencies": {
     "@medv/finder": "^4.0.2",

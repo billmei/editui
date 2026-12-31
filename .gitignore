@@ -1,8 +1,6 @@
 node_modules
 .pnpm-store
 *.tsbuildinfo
-apps/web/.next
-apps/web/out
 output
 stats.html
 stats-*.json
@@ -17,8 +15,6 @@ coverage
 
 .env
 .env.*
-!.env.example
-.vercel
 *.local
 *.pem
 *.key

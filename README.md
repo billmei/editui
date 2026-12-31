@@ -2,13 +2,7 @@
 
 ![EditUI demo: click a live element, leave a note, and collect the edits](docs/editui-demo.gif)
 
-[![Add to Chrome](https://img.shields.io/badge/Add%20to%20Chrome-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white)](https://chromewebstore.google.com/detail/editui/kolehloegjbpkeehflbdkjkdmljobfak)
-
 [Add EditUI to Chrome](https://chromewebstore.google.com/detail/editui/kolehloegjbpkeehflbdkjkdmljobfak)
-
---
-
-[![Mozilla Add-on Version](https://img.shields.io/amo/v/editui)](https://addons.mozilla.org/en-US/firefox/addon/editui/)
 
 [Add EditUI to Firefox](https://addons.mozilla.org/en-US/firefox/addon/editui/)
 
@@ -39,7 +33,7 @@ Enter always copies the open note. To collect it in the batch instead, click **A
 
 ## Privacy
 
-The extension is local-first. Notes stay in `chrome.storage.local` until you copy a prompt and paste it yourself. The content script is on every page so the toolbar button can start a review, and it does not read the page until Edit Mode is on. The extension has no account and no backend. Details are in [`store/privacy-policy.md`](store/privacy-policy.md).
+The extension is local-first. Notes stay in `chrome.storage.local` until you copy a prompt and paste it yourself. The content script is on every page so the toolbar button can start a review, and it does not read the page until Edit Mode is on. The extension has no account, no backend, and no analytics, and it makes no network requests, so it works offline. Details are in [`store/privacy-policy.md`](store/privacy-policy.md).
 
 ## Build the extension
 
@@ -92,15 +86,6 @@ Add these secrets to the `publish` environment under **Settings → Environments
 - `CHROME_PUBLISHER_ID`
 - `AMO_JWT_ISSUER`
 - `AMO_JWT_SECRET`
-
-## Marketing site
-
-```bash
-pnpm dev:web
-pnpm build:web
-```
-
-The site runs at <http://localhost:3333>. Optional public settings are in [`.env.example`](.env.example).
 
 ## License
 

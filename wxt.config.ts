@@ -3,10 +3,16 @@ import { defineConfig } from 'wxt';
 export default defineConfig({
   outDir: 'output',
   modules: ['@wxt-dev/module-react'],
-  manifest: ({ browser }) => ({
+  manifest: ({ browser, command }) => ({
     name: 'EditUI',
     description: 'Point at your UI. Tell your coding agent what to change.',
     permissions: ['storage'],
+    // Blocks every outbound request from the background worker. Dev builds need a socket for live reload.
+    ...(command === 'build' && {
+      content_security_policy: {
+        extension_pages: "default-src 'none'; script-src 'self'; connect-src 'none'",
+      },
+    }),
     ...(browser === 'firefox' && {
       browser_specific_settings: {
         gecko: {

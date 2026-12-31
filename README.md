@@ -74,19 +74,6 @@ pnpm zip:firefox # Write the Firefox package under output/
 
 The ZIP is an unsigned build artifact, not a permanently installable release. See [CONTRIBUTING.md](CONTRIBUTING.md) for the manual Firefox test checklist.
 
-## Publish
-
-On `main`, run **Actions → Publish stores**. Only the `junetic` GitHub account can run it. `none` publishes the `package.json` version. `patch`, `minor`, or `major` tags the next version, publishes that version to the Chrome Web Store and Firefox Add-ons, and opens a pull request with the version bump. Merge that pull request so `main` matches the stores. Direct pushes to `main` are blocked.
-
-Add these secrets to the `publish` environment under **Settings → Environments → publish**. The environment only allows `main`. Delete the same names from repository secrets after copying them, so another branch cannot read them:
-
-- `CHROME_CLIENT_ID`
-- `CHROME_CLIENT_SECRET`
-- `CHROME_REFRESH_TOKEN`
-- `CHROME_PUBLISHER_ID`
-- `AMO_JWT_ISSUER`
-- `AMO_JWT_SECRET`
-
 ## License
 
 [MIT](LICENSE)
